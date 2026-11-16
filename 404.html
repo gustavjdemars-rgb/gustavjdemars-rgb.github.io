@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /*
+      GitHub Pages shows this page for any missing address, at any depth, so
+      relative paths would break. SITE_ROOT is where the site lives:
+        "/"              for username.github.io or a custom domain
+        "/repo-name/"    for a project site at username.github.io/repo-name/
+      See README.md, "Moving to a custom domain".
+    */
+    var SITE_ROOT = '/';
+    var base = document.createElement('base');
+    base.href = SITE_ROOT;
+    document.head.appendChild(base);
+  </script>
+  <title>Page not found | Gustav DeMars</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FAF8F2">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div class="page">
+    <header class="intro">
+      <div class="intro-text">
+        <p class="site-name"><a href="./">Gustav DeMars</a></p>
+      </div>
+      <nav class="site-nav" aria-label="Site">
+        <a href="./">Work</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <main class="lost">
+      <div class="sheet-frame" aria-hidden="true">
+        <div class="sheet-media"><p>Area not surveyed</p></div>
+      </div>
+      <div>
+        <h1>Nothing is mapped at this address</h1>
+        <p>The link may be mistyped, or the page may have moved.</p>
+        <p><a class="button" href="./">See all projects</a></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

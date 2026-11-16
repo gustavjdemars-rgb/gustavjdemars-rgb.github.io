@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- FILL IN: your name -->
+  <title>Gustav DeMars: GIS and journalism</title>
+  <meta name="description" content="GIS projects and journalism by Gustav DeMars.">
+  <meta name="theme-color" content="#FAF8F2">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#projects">Skip to projects</a>
+
+  <div class="page" id="page">
+    <header class="intro">
+      <!-- FILL IN: replace with your headshot, about 320 x 320 pixels, e.g. media/headshot.jpg -->
+      <img class="headshot" src="media/headshot.jpg" alt="Gustav DeMars" width="132" height="132">
+
+      <div class="intro-text">
+        <!-- FILL IN: your name -->
+        <h1 class="site-name">Gustav DeMars</h1>
+        <!-- FILL IN: two or three short sentences, third person, facts only -->
+        <p class="bio">Gustav DeMars is a Minneapolis-based multimedia journalist and a first-year student in the University of Minnesota’s Master of Geographic Information Science (MGIS) program, where he is learning to pair his reporting with interactive maps and spatial data analysis. He builds impactful stories using his skills in reporting, writing, video, graphic design and more.</p>
+      </div>
+
+      <nav class="site-nav" aria-label="Site">
+        <a href="./" aria-current="page">Work</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <main id="projects" tabindex="-1">
+      <h2 class="visually-hidden">Projects</h2>
+      <div class="legend" role="group" aria-label="Filter projects">
+        <p class="legend-title" aria-hidden="true">Show</p>
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">
+          <span class="sym sym-all" aria-hidden="true"></span><span class="filter-label">All</span> <span class="filter-count" data-count="all"></span>
+        </button>
+        <button class="filter" type="button" data-filter="gis" aria-pressed="false">
+          <span class="sym sym-gis" aria-hidden="true"></span><span class="filter-label">GIS</span> <span class="filter-count" data-count="gis"></span>
+        </button>
+        <button class="filter" type="button" data-filter="journalism" aria-pressed="false">
+          <span class="sym sym-journalism" aria-hidden="true"></span><span class="filter-label">Journalism</span> <span class="filter-count" data-count="journalism"></span>
+        </button>
+      </div>
+
+      <ul class="grid" id="grid"></ul>
+      <p class="grid-status" id="grid-status" role="status" aria-live="polite"></p>
+      <noscript><p>This site needs JavaScript to show the projects.</p></noscript>
+    </main>
+  </div>
+
+  <footer class="site-footer" id="footer">
+    <div class="page">
+      <p class="footer-name">Gustav DeMars</p>
+      <!-- FILL IN: contact and social links. Keep this list the same as the one on about.html. -->
+      <ul class="contact-links">
+        <li><a href="mailto:gustavjdemars@gmail.com">gustavjdemars@gmail.com</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- The expanded project. Filled in by js/site.js. -->
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" tabindex="-1" hidden>
+    <div class="viewer-cover" id="viewer-cover" aria-hidden="true"></div>
+    <div class="viewer-stage" id="viewer-stage"></div>
+    <div class="viewer-controls" id="viewer-controls">
+      <button class="control" type="button" id="copy-link">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.6-1.6a2.6 2.6 0 013.6 3.6L10.6 8M9 11.5l-1.6 1.6a2.6 2.6 0 01-3.6-3.6L5.4 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="control-label">Copy link</span>
+      </button>
+      <a class="control" id="open-new-tab" href="#" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2.5h4.5V7M13.5 2.5L7 9M11.5 9.5v4h-9v-9h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="control-label">Open in new tab</span>
+      </a>
+      <button class="control control-close" type="button" id="close-viewer">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="control-label">Close</span>
+      </button>
+    </div>
+  </div>
+</body>
+</html>

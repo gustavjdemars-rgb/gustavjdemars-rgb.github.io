@@ -1,0 +1,111 @@
+{
+  "projects": [
+    {
+      "id": "ivy-falls",
+      "title": "The Twin Cities’ Hidden Waterfall",
+      "summary": "There’s a little-known waterfall in the Twin Cities, flowing down from the high river bluffs into the Mississippi. It’s called Ivy Falls, and it isn’t found on any maps.",
+      "categories": [
+        "gis",
+        "journalism"
+      ],
+      "date": "2026-10",
+      "thumbnail": {
+        "type": "image",
+        "src": "poster.jpg"
+      },
+      "view": {
+        "type": "embed",
+        "url": "https://gustavjdemars-rgb.github.io/Ivy-Falls/"
+      },
+      "facts": {
+        "published": "Self-published"
+      },
+      "links": [
+        {
+          "label": "Open the story",
+          "url": "https://gustavjdemars-rgb.github.io/Ivy-Falls/"
+        }
+      ],
+      "order": 1
+    },
+    {
+      "id": "sahan-tap-water",
+      "title": "Tap or bottled? Advocates, dentists combat distrust of tap water",
+      "summary": "Public health officials and dental experts say many immigrants and communities of color distrust tap water because the water in their native countries was unsafe, or because old pipes in their homes affect color and flavor.",
+      "categories": [
+        "journalism"
+      ],
+      "date": "2023-12-11",
+      "order": 2,
+      "thumbnail": {
+        "type": "image",
+        "src": "poster.jpg"
+      },
+      "view": {
+        "type": "embed",
+        "url": "https://sahanjournal.com/health/minneapolis-tap-water-distrust-among-immigrants-communities-of-color/"
+      },
+      "facts": {
+        "role": "Reporter",
+        "published": "Sahan Journal"
+      },
+      "links": [
+        {
+          "label": "Read the story on Sahan Journal",
+          "url": "https://sahanjournal.com/health/minneapolis-tap-water-distrust-among-immigrants-communities-of-color/"
+        }
+      ]
+    },
+    {
+      "id": "mndaily-chatgpt-cheating",
+      "title": "A look into what UMN knows about cheating with ChatGPT",
+      "summary": "After an academic year that saw the viral emergence of AI technologies, the University is working to keep professors informed and hold students accountable.",
+      "categories": [
+        "journalism"
+      ],
+      "date": "2023-07-14",
+      "order": 3,
+      "thumbnail": {
+        "type": "image",
+        "src": "poster.jpg"
+      },
+      "view": {
+        "type": "embed",
+        "url": "https://mndaily.com/editors-picks/a-look-into-what-the-university-knows-about-cheating-with-chatgpt/07/14/2023/eicmndaily-com/",
+        "frameable": false
+      },
+      "facts": {
+        "role": "Reporter",
+        "published": "Minnesota Daily"
+      },
+      "body": [
+        "After an academic year that saw the viral emergence of AI technologies, the University of Minnesota is working to keep professors informed and hold students accountable. This story looks at what the University knows about students using ChatGPT to cheat."
+      ],
+      "links": []
+    },
+    {
+      "id": "sahan-hmong-translation",
+      "title": "‘Outright insulting’: Minnesota agency comes under fire for poor Hmong translation",
+      "summary": "Hmong community members and academics say a translation from the Minnesota Department of Human Services was riddled with errors. Somali speakers say a Somali translation is also problematic.",
+      "categories": [
+        "journalism"
+      ],
+      "date": "2024-03-11",
+      "order": 4,
+      "thumbnail": {
+        "type": "image",
+        "src": "poster.jpg"
+      },
+      "view": {
+        "type": "embed",
+        "url": "https://sahanjournal.com/health/hmong-translation-minnesota-department-of-human-services/",
+        "frameable": false
+      },
+      "facts": {
+        "role": "Reporter",
+        "published": "Sahan Journal"
+      },
+      "links": []
+    }
+  ]
+}
