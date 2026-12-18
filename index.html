@@ -9,28 +9,40 @@
   <meta name="theme-color" content="#FAF8F2">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css">
-  <script src="js/site.js" defer></script>
+  <link rel="stylesheet" href="css/site.css?v=37">
+  <script src="js/site.js?v=36" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#projects">Skip to projects</a>
 
-  <div class="page" id="page">
+  <div class="page page-split" id="page">
     <header class="intro">
-      <!-- FILL IN: replace with your headshot, about 320 x 320 pixels, e.g. media/headshot.jpg -->
-      <img class="headshot" src="media/headshot.jpg" alt="Gustav DeMars" width="132" height="132">
+      <div class="intro-card">
+        <!-- FILL IN: replace with your headshot, about 320 x 320 pixels, e.g. media/headshot.jpg -->
+        <img class="headshot" src="media/headshot.jpg" alt="Gustav DeMars" width="132" height="132">
 
-      <div class="intro-text">
-        <!-- FILL IN: your name -->
-        <h1 class="site-name">Gustav DeMars</h1>
-        <!-- FILL IN: two or three short sentences, third person, facts only -->
-        <p class="bio">Gustav DeMars is a Minneapolis-based multimedia journalist and a first-year student in the University of Minnesota’s Master of Geographic Information Science (MGIS) program, where he is learning to pair his reporting with interactive maps and spatial data analysis. He builds impactful stories using his skills in reporting, writing, video, graphic design and more.</p>
+        <div class="intro-text">
+          <!-- FILL IN: your name -->
+          <h1 class="site-name">Gustav DeMars</h1>
+          <!-- FILL IN: two or three short sentences, third person, facts only -->
+          <p class="bio">Gustav DeMars is a Minneapolis-based multimedia journalist and a first-year student in the University of Minnesota’s Master of Geographic Information Science (MGIS) program, where he is learning to pair his reporting with interactive maps and spatial data analysis. He builds impactful stories using his skills in reporting, writing, video, graphic design and more.</p>
+        </div>
+
+        <!-- Logos are each publication's own site icon, loaded from their sites -->
+        <p class="published">
+          <span class="published-label">Published in:</span>
+          <span class="pub"><img src="https://www.google.com/s2/favicons?domain=startribune.com&amp;sz=64" alt="" width="18" height="18" referrerpolicy="no-referrer">The Star Tribune</span>,
+          <span class="pub"><img src="https://i0.wp.com/sahanjournal.com/wp-content/uploads/2023/04/cropped-sahan-favicon-nobg.png?fit=64%2C64&amp;ssl=1" alt="" width="18" height="18" referrerpolicy="no-referrer">Sahan Journal</span>,
+          <span class="pub"><img src="https://mndaily.com/wp-content/uploads/2023/09/mn-daily-fav.jpg" alt="" width="18" height="18" referrerpolicy="no-referrer">The Minnesota Daily</span>,
+          <span class="pub"><img src="https://parkbugle.org/wp-content/uploads/2021/04/parkbugle_fav.jpg" alt="" width="18" height="18" referrerpolicy="no-referrer">Park Bugle</span>
+          and <span class="pub"><img src="https://www.elminnesotadehoy.com/wp-content/uploads/2020/01/cropped-Screen-Shot-2021-12-30-at-12.13.06-PM-192x192.png" alt="" width="18" height="18" referrerpolicy="no-referrer">El Minnesota de Hoy</span>.
+        </p>
+
+        <nav class="site-nav" aria-label="Site">
+          <a href="./" aria-current="page">Work</a>
+          <a href="about.html">About</a>
+        </nav>
       </div>
-
-      <nav class="site-nav" aria-label="Site">
-        <a href="./" aria-current="page">Work</a>
-        <a href="about.html">About</a>
-      </nav>
     </header>
 
     <main id="projects" tabindex="-1">
@@ -38,13 +50,13 @@
       <div class="legend" role="group" aria-label="Filter projects">
         <p class="legend-title" aria-hidden="true">Show</p>
         <button class="filter" type="button" data-filter="all" aria-pressed="true">
-          <span class="sym sym-all" aria-hidden="true"></span><span class="filter-label">All</span> <span class="filter-count" data-count="all"></span>
+          <span class="filter-label">All</span> <span class="filter-count" data-count="all"></span>
         </button>
         <button class="filter" type="button" data-filter="gis" aria-pressed="false">
-          <span class="sym sym-gis" aria-hidden="true"></span><span class="filter-label">GIS</span> <span class="filter-count" data-count="gis"></span>
+          <span class="filter-label">GIS</span> <span class="filter-count" data-count="gis"></span>
         </button>
         <button class="filter" type="button" data-filter="journalism" aria-pressed="false">
-          <span class="sym sym-journalism" aria-hidden="true"></span><span class="filter-label">Journalism</span> <span class="filter-count" data-count="journalism"></span>
+          <span class="filter-label">Journalism</span> <span class="filter-count" data-count="journalism"></span>
         </button>
       </div>
 

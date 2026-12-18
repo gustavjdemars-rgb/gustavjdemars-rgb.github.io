@@ -30,6 +30,12 @@
   --ink-soft: #7A6250;
   --green: #2F4A3A;
   --yellow: #D8B95A;
+  --charcoal: #33302C;
+  --story-bg: #E1DED9;
+  /* Bubbles (nav, filters, tags) and the name. White text on these is 6.6:1 and 5.3:1. */
+  --bubble-green: #3D654D;
+  --bubble-green-dark: #335642;
+  --bubble-brown: #94603E;
 
   /* Type */
   --font: "Archivo", "Arial Narrow", system-ui, sans-serif;
@@ -121,6 +127,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .headshot {
+  border-radius: 10px;
   width: clamp(84px, 11vw, 132px);
   height: auto;
   aspect-ratio: 1;
@@ -136,18 +143,21 @@ a:hover { text-decoration-thickness: 2px; }
 
 .site-name {
   margin: 0;
+  /* The round "G" sits a little inside its box at this size; pull it left so it lines up with the text below */
+  margin-left: -0.045em;
   font-size: var(--step-4);
   font-weight: 780;
   font-stretch: 64%;
   line-height: 0.92;
   letter-spacing: 0.005em;
-  color: var(--green);
+  color: var(--bubble-green);
 }
 .site-name a { color: inherit; text-decoration: none; }
 
 .bio {
   max-width: 60ch;
   margin: 12px 0 0;
+  color: #111;
 }
 
 .site-nav {
@@ -155,19 +165,135 @@ a:hover { text-decoration-thickness: 2px; }
   top: clamp(16px, 3vw, 28px);
   right: 0;
   display: flex;
-  gap: 20px;
+  gap: 10px;
   font-size: var(--step--1);
   font-weight: 600;
 }
-.site-nav a { color: var(--ink); text-decoration: none; padding: 6px 0; }
-.site-nav a:hover, .site-nav a[aria-current="page"] {
+/* Green bubbles, same green as the name */
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: var(--bubble-green);
+  color: #fff;
+  text-decoration: none;
+}
+.site-nav a:hover { background: var(--bubble-green-dark); }
+.site-nav a[aria-current="page"] {
   text-decoration: underline;
   text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
 }
 
 @media (max-width: 560px) {
   .intro { grid-template-columns: 1fr; padding-top: 56px; }
   .headshot { width: 84px; }
+}
+
+/* ---------- Home page: intro in the left third, work in the right two thirds ---------- */
+
+/* Below the desktop layout the Work / About links sit above the intro, so leave room for them */
+.page-split .intro { display: block; padding-top: 56px; }
+
+/* Groups the headshot, name, bio and nav inside a thick brown outline (no fill) */
+.intro-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px clamp(16px, 3vw, 32px);
+  align-items: end;
+  padding: clamp(18px, 2.5vw, 32px);
+  border: 14px solid var(--ink);
+  border-radius: 18px;
+  background: var(--story-bg); /* same light brownish grey as the work panel */
+  /* Thin black line just outside the brown outline, like the thumbnails' double line */
+  outline: 1.5px solid #111;
+  outline-offset: 4px;
+  margin: 6px; /* room for the outline so it isn't clipped */
+}
+
+@media (max-width: 560px) {
+  .intro-card { grid-template-columns: 1fr; }
+}
+
+/* "Published in" box: square corners, thin green line, a small logo before each name */
+.published {
+  grid-column: 1 / -1;
+  align-self: stretch;
+  margin: 8px 0 0;
+  padding: 14px 16px;
+  border: 2.75px solid var(--bubble-green);
+  border-radius: 10px;
+  background: #fff;
+  font-size: var(--step--1);
+  line-height: 1.9;
+}
+.published-label { font-weight: 700; color: var(--bubble-green); }
+.pub { white-space: nowrap; }
+.pub img {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin: 0 5px 0 2px;
+  vertical-align: -4px;
+  border-radius: 3px;
+  object-fit: contain;
+}
+
+@media (min-width: 860px) {
+  .page-split {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
+    gap: clamp(40px, 4vw, 72px);
+    align-items: start;
+  }
+
+  .page-split .intro {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    /* --intro-shift is set by js/site.js so the group lines up with the gap between the first two rows of work */
+    padding: calc(clamp(32px, 4vw, 56px) + var(--intro-shift, 0px)) 0 32px;
+  }
+
+  .page-split .intro-card {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .page-split .headshot { width: clamp(120px, 12vw, 180px); }
+
+  /* Size the name to the card's width so it always fits on one line */
+  .page-split .intro-card { container-type: inline-size; }
+  .page-split .site-name { font-size: clamp(1.75rem, 17cqi, 4.75rem); }
+
+  /* If the intro is taller than the screen, let it scroll with the page instead of sticking */
+  .page-split .intro.no-stick { position: static; max-height: none; overflow: visible; }
+
+  .page-split .bio { max-width: 38ch; }
+
+  .page-split .site-nav {
+    position: static;
+    align-self: stretch;
+    padding-top: 12px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .page-split main { padding-top: clamp(32px, 4vw, 56px); }
+
+  .page-split .grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: clamp(40px, 4vw, 56px) clamp(28px, 3vw, 44px);
+  }
 }
 
 /* ---------- Filter legend ---------- */
@@ -178,10 +304,10 @@ a:hover { text-decoration-thickness: 2px; }
   align-items: center;
   gap: 4px 6px;
   margin: 0 0 clamp(24px, 4vw, 40px);
-  padding: 10px 0;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-  box-shadow: 0 -4px 0 -3px var(--ink), 0 4px 0 -3px var(--ink);
+  padding: 14px 0;
+  /* Same thickness as the bio box outline */
+  border-top: 14px solid var(--ink);
+  border-bottom: 14px solid var(--ink);
 }
 
 .legend-title {
@@ -191,50 +317,34 @@ a:hover { text-decoration-thickness: 2px; }
   color: var(--ink-soft);
 }
 
+/* Filters are bubbles in their category color: outlined when off, filled when on */
 .filter {
+  --cat: var(--charcoal);
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 6px 14px;
-  border: 0;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 16px;
+  border: 1.5px solid var(--cat);
+  border-radius: 999px;
   background: transparent;
-  color: var(--ink);
+  color: var(--cat);
   font: inherit;
-  font-weight: 560;
+  font-size: var(--step--1);
+  font-weight: 600;
   cursor: pointer;
 }
-.filter:hover .filter-label { text-decoration: underline; text-underline-offset: 0.2em; }
+.filter[data-filter="gis"] { --cat: var(--bubble-green); }
+.filter[data-filter="journalism"] { --cat: var(--bubble-brown); }
+.filter:hover { background: color-mix(in srgb, var(--cat) 10%, transparent); }
 .filter[aria-pressed="true"] {
-  background: var(--yellow);
-  color: var(--green);
-  font-weight: 700;
+  background: var(--cat);
+  color: #fff;
 }
 .filter-count {
-  font-size: var(--step--1);
   font-variant-numeric: tabular-nums;
   font-weight: 400;
-}
-
-/* Map-legend symbols, shared by the filters, the grid and project pages */
-.sym {
-  flex: none;
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  vertical-align: -2px;
-}
-.sym-all { border: 1.5px solid currentColor; }
-.sym-gis {
-  background:
-    repeating-linear-gradient(135deg, transparent 0 2px, rgba(250, 248, 242, 0.55) 2px 3.5px),
-    var(--green);
-}
-.sym-journalism {
-  height: 10px;
-  border-top: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
-  vertical-align: 0;
+  opacity: 0.85;
 }
 
 /* ---------- Project grid: each project is a map sheet ---------- */
@@ -244,14 +354,72 @@ a:hover { text-decoration-thickness: 2px; }
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr));
   gap: clamp(40px, 5vw, 64px) clamp(28px, 4vw, 56px);
   margin: 0;
-  padding: 14px 14px 0;
+  padding: clamp(22px, 3vw, 40px);
   list-style: none;
+  /* Light brownish grey behind all the stories */
+  background: var(--story-bg);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
 }
 
 .sheet[hidden] { display: none; }
+/* Cards in a row stretch to the same height so the lines under their captions line up */
+.sheet { position: relative; display: flex; flex-direction: column; }
+
+/* Hover buttons over a thumbnail (projects with an "actions" list) */
+.sheet-actions {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  aspect-ratio: 4 / 3; /* same box as .sheet-media */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(30, 22, 16, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+  pointer-events: none;
+}
+.sheet:hover .sheet-actions,
+.sheet:focus-within .sheet-actions {
+  opacity: 1;
+  visibility: visible;
+}
+.sheet-action {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--bubble-green);
+  font-weight: 650;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.sheet-action:hover { background: var(--paper); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Touch screens can't hover, so keep the buttons showing along the bottom of the thumbnail */
+@media (hover: none) {
+  .sheet-actions {
+    opacity: 1;
+    visibility: visible;
+    align-content: flex-end;
+    background: linear-gradient(transparent 45%, rgba(30, 22, 16, 0.55));
+  }
+}
 
 .sheet-link {
-  display: block;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   color: inherit;
   text-decoration: none;
 }
@@ -259,19 +427,9 @@ a:hover { text-decoration-thickness: 2px; }
 
 .sheet-frame {
   position: relative;
-}
-
-/* Registration ticks at the four corners */
-.sheet-frame::before {
-  content: "";
-  position: absolute;
-  inset: -14px;
-  background:
-    var(--tick) left top / 13px no-repeat,
-    var(--tick) right top / 13px no-repeat,
-    var(--tick) left bottom / 13px no-repeat,
-    var(--tick) right bottom / 13px no-repeat;
-  pointer-events: none;
+  background: #fff;
+  /* White ring between the thumbnail's border and its outer hand-drawn line */
+  box-shadow: 0 0 0 6px #fff;
 }
 
 /* Outer hand-inked neatline */
@@ -329,17 +487,20 @@ a:hover { text-decoration-thickness: 2px; }
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 2px 16px;
+  gap: 10px 16px;
   margin-top: 18px;
 }
 
 .sheet-title {
+  /* White label under the photo, inside the thumbnail's frame */
   margin: 0;
+  padding: 12px 8px 6px;
+  text-align: center;
   font-size: var(--step-1);
   font-weight: 680;
   font-stretch: 78%;
   line-height: 1.2;
-  color: var(--green);
+  color: #111;
   text-wrap: balance;
 }
 .sheet-link:hover .sheet-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
@@ -361,19 +522,42 @@ a:hover { text-decoration-thickness: 2px; }
   padding: 0;
   list-style: none;
 }
-.cats li { display: inline-flex; align-items: center; gap: 6px; }
+/* Category tags: GIS in green, journalism in dark brown */
+.cat {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--bubble-brown);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.cat-gis { background: var(--bubble-green); }
+.cat-journalism { background: var(--bubble-brown); }
 
-.sheet-year { font-variant-numeric: tabular-nums; }
+.sheet-publisher {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  object-fit: contain;
+}
+.sheet-year { font-variant-numeric: tabular-nums; color: var(--bubble-green); font-weight: 600; }
 
 .grid-status { margin: 24px 0 0; color: var(--ink-soft); }
 
 /* ---------- Footer ---------- */
 
+/* Stays pinned to the bottom of the screen; the work scrolls underneath it */
 .site-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  background: var(--paper) var(--grain);
   margin-top: clamp(64px, 10vw, 120px);
-  padding: 20px 0 40px;
-  border-top: 1px solid var(--ink);
-  box-shadow: 0 -4px 0 -3px var(--ink);
+  padding: 14px 0 max(14px, env(safe-area-inset-bottom));
+  border-top: 14px solid var(--ink); /* same as the bio box outline */
   font-size: var(--step--1);
 }
 .site-footer .page {

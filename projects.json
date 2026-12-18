@@ -26,7 +26,12 @@
           "url": "https://gustavjdemars-rgb.github.io/Ivy-Falls/"
         }
       ],
-      "order": 1
+      "order": 1,
+      "actions": [
+        {
+          "label": "Read story"
+        }
+      ]
     },
     {
       "id": "sahan-tap-water",
@@ -54,6 +59,11 @@
           "label": "Read the story on Sahan Journal",
           "url": "https://sahanjournal.com/health/minneapolis-tap-water-distrust-among-immigrants-communities-of-color/"
         }
+      ],
+      "actions": [
+        {
+          "label": "Read story"
+        }
       ]
     },
     {
@@ -64,7 +74,7 @@
         "journalism"
       ],
       "date": "2023-07-14",
-      "order": 3,
+      "order": 5,
       "thumbnail": {
         "type": "image",
         "src": "poster.jpg"
@@ -81,7 +91,12 @@
       "body": [
         "After an academic year that saw the viral emergence of AI technologies, the University of Minnesota is working to keep professors informed and hold students accountable. This story looks at what the University knows about students using ChatGPT to cheat."
       ],
-      "links": []
+      "links": [],
+      "actions": [
+        {
+          "label": "Read story"
+        }
+      ]
     },
     {
       "id": "sahan-hmong-translation",
@@ -98,14 +113,82 @@
       },
       "view": {
         "type": "embed",
-        "url": "https://sahanjournal.com/health/hmong-translation-minnesota-department-of-human-services/",
-        "frameable": false
+        "url": "https://sahanjournal.com/health/hmong-translation-minnesota-department-of-human-services/"
       },
       "facts": {
         "role": "Reporter",
         "published": "Sahan Journal"
       },
-      "links": []
+      "links": [],
+      "actions": [
+        {
+          "label": "Read story"
+        },
+        {
+          "label": "Radio appearance",
+          "url": "https://www.mprnews.org/episode/2024/03/19/state-agency-messaging-in-hmong-gets-lost-in-translation"
+        }
+      ]
+    },
+    {
+      "id": "sahan-melanin-in-motion",
+      "title": "‘Who’s not out here?’ Melanin in Motion is on a mission to get more people outdoors",
+      "summary": "Melanin in Motion founder Anthony Taylor is on a mission to get more women and people of color outdoors in Minnesota.",
+      "categories": [
+        "journalism"
+      ],
+      "date": "2024-01-29",
+      "order": 3,
+      "thumbnail": {
+        "type": "image",
+        "src": "https://sahanjournal.com/wp-content/uploads/2023/04/melanininmotion1_resized.jpg"
+      },
+      "view": {
+        "type": "embed",
+        "url": "https://sahanjournal.com/climate-environment/melanin-in-motion-founder-boosts-diversity-outdoors/"
+      },
+      "facts": {
+        "role": "Reporter",
+        "published": "Sahan Journal"
+      },
+      "links": [],
+      "actions": [
+        {
+          "label": "Read story"
+        },
+        {
+          "label": "Instagram reel",
+          "url": "https://www.instagram.com/sahanjournal/reel/C2sFDv2LLsl/"
+        }
+      ]
+    },
+    {
+      "id": "sahan-gaza-ceasefire-protest",
+      "title": "Protesters demand that President Joe Biden call for a ceasefire in Gaza",
+      "summary": "Protesters marched through downtown Minneapolis Wednesday evening to demand that President Joe Biden call for a ceasefire in Gaza.",
+      "categories": [
+        "journalism"
+      ],
+      "date": "2023-11-01",
+      "order": 6,
+      "thumbnail": {
+        "type": "image",
+        "src": "https://sahanjournal.com/wp-content/uploads/2023/04/7-14.png"
+      },
+      "view": {
+        "type": "embed",
+        "url": "https://sahanjournal.com/democracy-politics/minneapolis-protesters-demand-ceasefire-gaza-joe-biden/"
+      },
+      "facts": {
+        "role": "Reporter",
+        "published": "Sahan Journal"
+      },
+      "links": [],
+      "actions": [
+        {
+          "label": "Read story & view photos"
+        }
+      ]
     }
   ]
 }

@@ -85,7 +85,7 @@
 
   const categoryList = (categories) =>
     el('ul', { class: 'cats' }, categories.map((cat) =>
-      el('li', {}, [el('span', { class: 'sym sym-' + cat, 'aria-hidden': 'true' }), CATEGORY_NAMES[cat] || cat])));
+      el('li', { class: 'cat cat-' + cat }, CATEGORY_NAMES[cat] || cat)));
 
   const projectUrl = (id) => {
     const url = new URL(location.href);
@@ -129,20 +129,73 @@
     return media;
   }
 
+  // Small site icon for the publication in "facts.published" (same icons as the "Published in" box)
+  const PUBLISHER_ICONS = {
+    'Sahan Journal': 'https://i0.wp.com/sahanjournal.com/wp-content/uploads/2023/04/cropped-sahan-favicon-nobg.png?fit=64%2C64&ssl=1',
+    'Minnesota Daily': 'https://mndaily.com/wp-content/uploads/2023/09/mn-daily-fav.jpg',
+    'Star Tribune': 'https://www.google.com/s2/favicons?domain=startribune.com&sz=64',
+    'Park Bugle': 'https://parkbugle.org/wp-content/uploads/2021/04/parkbugle_fav.jpg',
+    'El Minnesota de Hoy': 'https://www.elminnesotadehoy.com/wp-content/uploads/2020/01/cropped-Screen-Shot-2021-12-30-at-12.13.06-PM-192x192.png',
+  };
+
+  function publisherIcon(project) {
+    const name = project.facts && project.facts.published;
+    const src = name && PUBLISHER_ICONS[name];
+    if (!src) return null;
+    return el('img', {
+      class: 'sheet-publisher', src, alt: name, title: name,
+      width: 18, height: 18, referrerpolicy: 'no-referrer', loading: 'lazy',
+    });
+  }
+
+  // Optional buttons shown over a thumbnail on hover, from the project's "actions" list.
+  // An action with a "url" opens that page in a new tab; one without does what clicking the card does.
+  function actionBubbles(project) {
+    if (!Array.isArray(project.actions) || !project.actions.length) return null;
+    const externalUrl = externalViewUrl(project);
+    return el('div', { class: 'sheet-actions' }, project.actions.map((action) => {
+      const url = action.url || externalUrl;
+      return url
+        ? el('a', { class: 'sheet-action', href: url, target: '_blank', rel: 'noopener', text: action.label })
+        : el('a', { class: 'sheet-action', href: projectUrl(project.id), 'data-id': project.id, text: action.label });
+    }));
+  }
+
+  // Sites that refuse to be shown in a frame open straight to the article in a new tab
+  function externalViewUrl(project) {
+    const view = project.view || {};
+    return view.type === 'embed' && view.frameable === false && view.url ? view.url : null;
+  }
+
   function renderGrid() {
     const items = state.projects.map((project, index) => {
       const year = project.date ? String(project.date).slice(0, 4) : '';
-      const link = el('a', { class: 'sheet-link', href: projectUrl(project.id), 'data-id': project.id }, [
-        el('div', { class: 'sheet-frame' }, thumbnailMedia(project, index)),
-        el('div', { class: 'sheet-collar' }, [
+      const external = externalViewUrl(project);
+      const link = el('a', {
+        class: 'sheet-link',
+        href: external || projectUrl(project.id),
+        'data-id': project.id,
+        'data-external': external ? 'true' : null,
+        target: external ? '_blank' : null,
+        rel: external ? 'noopener' : null,
+      }, [
+        // The title sits inside the frame, on white, so the frame's outer line runs around both
+        el('div', { class: 'sheet-frame' }, [
+          thumbnailMedia(project, index),
           el('h3', { class: 'sheet-title', text: project.title }),
+        ]),
+        el('div', { class: 'sheet-collar' }, [
           el('p', { class: 'sheet-meta' }, [
             categoryList(project.categories),
+            publisherIcon(project),
             year ? el('span', { class: 'sheet-year', text: year }) : null,
           ]),
         ]),
       ]);
-      return el('li', { class: 'sheet', 'data-id': project.id, 'data-categories': project.categories.join(' ') }, link);
+      return el('li', { class: 'sheet', 'data-id': project.id, 'data-categories': project.categories.join(' ') }, [
+        link,
+        actionBubbles(project),
+      ]);
     });
     grid.replaceChildren(...items);
 
@@ -157,8 +210,8 @@
   }
 
   function onGridClick(event) {
-    const link = event.target.closest('.sheet-link');
-    if (!link) return;
+    const link = event.target.closest('.sheet-link, .sheet-action[data-id]');
+    if (!link || link.dataset.external) return;
     // Let modified clicks open the deep link in a new tab or window.
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -608,6 +661,56 @@
     requestAnimationFrame(() => { liveRegion.textContent = message; });
   }
 
+  // ---------- Home page: line the bio box up with the top of the work panel ----------
+
+  function setupIntroAlign() {
+    const page = document.querySelector('.page-split');
+    const intro = page && page.querySelector('.intro');
+    if (!intro) return;
+    const wide = window.matchMedia('(min-width: 860px)');
+    let shift = 0;
+
+    function align() {
+      if (!wide.matches) {
+        shift = 0;
+        intro.style.removeProperty('--intro-shift');
+        intro.style.removeProperty('max-height');
+        return;
+      }
+      // Line the top of the bio box up with the top of the grey panel behind the work
+      const targetInPage = grid.getBoundingClientRect().top - page.getBoundingClientRect().top;
+      const card = intro.firstElementChild;
+      const cardTop = card.getBoundingClientRect().top - intro.getBoundingClientRect().top;
+
+      // The intro sits at the top of the page, so its own coordinates match the page's
+      const next = Math.max(0, shift + targetInPage - cardTop);
+
+      // Stick while scrolling only if the whole box fits above the pinned footer; otherwise scroll with the page
+      const footer = document.getElementById('footer');
+      const available = window.innerHeight - (footer ? footer.offsetHeight : 0);
+      const neededHeight = intro.scrollHeight - shift + next;
+      const fits = neededHeight <= available;
+      intro.classList.toggle('no-stick', !fits);
+      if (fits) intro.style.maxHeight = available + 'px';
+      else intro.style.removeProperty('max-height');
+      if (Math.abs(next - shift) < 1) return;
+      shift = next;
+      intro.style.setProperty('--intro-shift', Math.round(shift) + 'px');
+    }
+
+    let queued = false;
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; align(); });
+    }
+    new ResizeObserver(schedule).observe(grid);
+    window.addEventListener('resize', schedule);
+    wide.addEventListener('change', schedule);
+    if (document.fonts) document.fonts.ready.then(schedule);
+    schedule();
+  }
+
   // ---------- Start ----------
 
   const baseTitle = document.title;
@@ -628,6 +731,7 @@
     state.projects.forEach((p) => state.byId.set(p.id, p));
     renderGrid();
     applyFilter(false);
+    setupIntroAlign();
 
     const id = currentProjectId();
     if (id && state.byId.has(id)) {
