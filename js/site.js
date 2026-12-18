@@ -132,7 +132,7 @@
   // Small site icon for the publication in "facts.published" (same icons as the "Published in" box)
   const PUBLISHER_ICONS = {
     'Sahan Journal': 'https://i0.wp.com/sahanjournal.com/wp-content/uploads/2023/04/cropped-sahan-favicon-nobg.png?fit=64%2C64&ssl=1',
-    'Minnesota Daily': 'https://mndaily.com/wp-content/uploads/2023/09/mn-daily-fav.jpg',
+    'Minnesota Daily': 'media/mndaily-favicon.jpg',
     'Star Tribune': 'https://www.google.com/s2/favicons?domain=startribune.com&sz=64',
     'Park Bugle': 'https://parkbugle.org/wp-content/uploads/2021/04/parkbugle_fav.jpg',
     'El Minnesota de Hoy': 'https://www.elminnesotadehoy.com/wp-content/uploads/2020/01/cropped-Screen-Shot-2021-12-30-at-12.13.06-PM-192x192.png',
@@ -186,8 +186,8 @@
         ]),
         el('div', { class: 'sheet-collar' }, [
           el('p', { class: 'sheet-meta' }, [
-            categoryList(project.categories),
             publisherIcon(project),
+            categoryList(project.categories),
             year ? el('span', { class: 'sheet-year', text: year }) : null,
           ]),
         ]),
@@ -221,26 +221,85 @@
   // ---------- Filters ----------
 
   function setupFilters() {
-    const buttons = document.querySelectorAll('.filter');
-    buttons.forEach((button) => {
-      button.addEventListener('click', () => {
-        state.filter = button.dataset.filter;
-        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-        applyFilter(true);
-      });
+    const menu = document.getElementById('filter-menu');
+    const toggle = document.getElementById('filter-toggle');
+    if (!menu) return;
+    const boxes = [...menu.querySelectorAll('input[data-filter]')];
+    const allBox = boxes.find((b) => b.dataset.filter === 'all');
+    const catBoxes = boxes.filter((b) => b !== allBox);
+
+    function sync() {
+      state.filter = new Set(catBoxes.filter((b) => b.checked).map((b) => b.dataset.filter));
+      allBox.checked = state.filter.size === catBoxes.length;
+      allBox.indeterminate = state.filter.size > 0 && !allBox.checked;
+      menu.classList.toggle('is-filtered', !allBox.checked);
+      applyFilter(true);
+    }
+
+    allBox.addEventListener('change', () => {
+      catBoxes.forEach((b) => { b.checked = allBox.checked; });
+      sync();
     });
+    catBoxes.forEach((b) => b.addEventListener('change', sync));
+
+    // Hover opens it; a click or tap pins it open (for touch screens), and a second click closes it
+    function setOpen(open) {
+      menu.classList.toggle('open', open);
+      menu.classList.toggle('closed', !open);
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+    toggle.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+    menu.addEventListener('mouseenter', () => { menu.classList.remove('closed'); toggle.setAttribute('aria-expanded', 'true'); });
+    menu.addEventListener('mouseleave', () => { if (!menu.classList.contains('open')) toggle.setAttribute('aria-expanded', 'false'); });
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target)) { menu.classList.remove('open', 'closed'); toggle.setAttribute('aria-expanded', 'false'); } });
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { setOpen(false); toggle.focus(); }
+    });
+
+    // Size "Projects", "Filter" and the icon to match the name in the bio box
+    const name = document.querySelector('.site-name');
+    const bar = document.querySelector('.legend');
+    if (name && bar) {
+      const matchName = () => bar.style.setProperty('--name-size', getComputedStyle(name).fontSize);
+      new ResizeObserver(matchName).observe(name);
+      matchName();
+    }
+
+    // Nudge "Projects" right so the tail of its j hangs over a cream lozenge in the frieze below.
+    // The frieze repeats every 40px from just inside its 3px border, with a lozenge centred at 16px.
+    const title = document.getElementById('projects-title');
+    const j = title && title.querySelector('.legend-j');
+    if (j && bar) {
+      const TILE = 40, LOZENGE = 16, BORDER = 3;
+      const seat = () => {
+        title.style.translate = '';
+        const jr = j.getBoundingClientRect();
+        const x = jr.left + jr.width / 2 - bar.getBoundingClientRect().left - BORDER;
+        const nudge = (((LOZENGE + 2 - x) % TILE) + TILE) % TILE;
+        title.style.translate = nudge ? `${nudge.toFixed(1)}px 0` : '';
+      };
+      new ResizeObserver(seat).observe(bar);
+      if (document.fonts) document.fonts.ready.then(seat);
+    }
+
+    state.selectAll = () => { allBox.checked = true; allBox.dispatchEvent(new Event('change')); };
   }
 
   function applyFilter(announce) {
+    const selected = state.filter;
+    const showAll = !(selected instanceof Set);
     let shown = 0;
     grid.querySelectorAll('.sheet').forEach((item) => {
-      const match = state.filter === 'all' || item.dataset.categories.split(' ').includes(state.filter);
+      const match = showAll || item.dataset.categories.split(' ').some((c) => selected.has(c));
       item.hidden = !match;
       if (match) shown++;
     });
     if (announce) {
-      const label = state.filter === 'all' ? 'all categories' : CATEGORY_NAMES[state.filter];
-      status.textContent = `Showing ${shown} ${shown === 1 ? 'project' : 'projects'} in ${label}.`;
+      const names = showAll ? [] : [...selected].map((c) => CATEGORY_NAMES[c] || c);
+      const label = showAll || names.length === Object.keys(CATEGORY_NAMES).length ? 'all categories' : names.join(' and ');
+      status.textContent = shown === 0
+        ? 'No categories selected. Choose one in the filter menu.'
+        : `Showing ${shown} ${shown === 1 ? 'project' : 'projects'} in ${label}.`;
     }
   }
 
@@ -556,8 +615,8 @@
 
     // Bring the box on screen so the project has somewhere to shrink into.
     let box = boxFor(id);
-    if (!box && state.filter !== 'all') {
-      document.querySelector('.filter[data-filter="all"]').click();
+    if (!box && state.selectAll) {
+      state.selectAll();
       box = boxFor(id);
     }
     if (box) {
@@ -678,12 +737,15 @@
         return;
       }
       // Line the top of the bio box up with the top of the grey panel behind the work
-      const targetInPage = grid.getBoundingClientRect().top - page.getBoundingClientRect().top;
+      // The intro shares a grid row with <main>, so its resting top is main's top plus its own (negative) margin.
+      // Measure from <main> rather than the intro itself, because the intro moves while it is pinned.
+      const main = document.getElementById('projects');
+      const introTop = main.getBoundingClientRect().top + parseFloat(getComputedStyle(intro).marginTop);
+      const target = grid.getBoundingClientRect().top - introTop;
       const card = intro.firstElementChild;
       const cardTop = card.getBoundingClientRect().top - intro.getBoundingClientRect().top;
 
-      // The intro sits at the top of the page, so its own coordinates match the page's
-      const next = Math.max(0, shift + targetInPage - cardTop);
+      const next = Math.max(0, shift + target - cardTop);
 
       // Stick while scrolling only if the whole box fits above the pinned footer; otherwise scroll with the page
       const footer = document.getElementById('footer');

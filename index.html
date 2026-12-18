@@ -9,8 +9,8 @@
   <meta name="theme-color" content="#FAF8F2">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=37">
-  <script src="js/site.js?v=36" defer></script>
+  <link rel="stylesheet" href="css/site.css?v=48">
+  <script src="js/site.js?v=41" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#projects">Skip to projects</a>
@@ -33,33 +33,35 @@
           <span class="published-label">Published in:</span>
           <span class="pub"><img src="https://www.google.com/s2/favicons?domain=startribune.com&amp;sz=64" alt="" width="18" height="18" referrerpolicy="no-referrer">The Star Tribune</span>,
           <span class="pub"><img src="https://i0.wp.com/sahanjournal.com/wp-content/uploads/2023/04/cropped-sahan-favicon-nobg.png?fit=64%2C64&amp;ssl=1" alt="" width="18" height="18" referrerpolicy="no-referrer">Sahan Journal</span>,
-          <span class="pub"><img src="https://mndaily.com/wp-content/uploads/2023/09/mn-daily-fav.jpg" alt="" width="18" height="18" referrerpolicy="no-referrer">The Minnesota Daily</span>,
+          <span class="pub"><img src="media/mndaily-favicon.jpg" alt="" width="18" height="18">The Minnesota Daily</span>,
           <span class="pub"><img src="https://parkbugle.org/wp-content/uploads/2021/04/parkbugle_fav.jpg" alt="" width="18" height="18" referrerpolicy="no-referrer">Park Bugle</span>
           and <span class="pub"><img src="https://www.elminnesotadehoy.com/wp-content/uploads/2020/01/cropped-Screen-Shot-2021-12-30-at-12.13.06-PM-192x192.png" alt="" width="18" height="18" referrerpolicy="no-referrer">El Minnesota de Hoy</span>.
         </p>
 
         <nav class="site-nav" aria-label="Site">
-          <a href="./" aria-current="page">Work</a>
-          <a href="about.html">About</a>
+          <a href="about.html">Learn more about me</a>
         </nav>
       </div>
     </header>
 
-    <main id="projects" tabindex="-1">
-      <h2 class="visually-hidden">Projects</h2>
-      <div class="legend" role="group" aria-label="Filter projects">
-        <p class="legend-title" aria-hidden="true">Show</p>
-        <button class="filter" type="button" data-filter="all" aria-pressed="true">
-          <span class="filter-label">All</span> <span class="filter-count" data-count="all"></span>
+    <div class="legend">
+      <p class="legend-title legend-bio" aria-hidden="true">Bio</p>
+      <h2 class="legend-title" id="projects-title">Pro<span class="legend-j">j</span>ects</h2>
+      <div class="filter-menu" id="filter-menu">
+        <button class="filter-toggle" type="button" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">
+          <span class="filter-word">Filter</span>
+          <span class="filter-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5h17l-6.75 8v6.25l-3.5 1.75v-8z" stroke-linejoin="round"/></svg></span>
         </button>
-        <button class="filter" type="button" data-filter="gis" aria-pressed="false">
-          <span class="filter-label">GIS</span> <span class="filter-count" data-count="gis"></span>
-        </button>
-        <button class="filter" type="button" data-filter="journalism" aria-pressed="false">
-          <span class="filter-label">Journalism</span> <span class="filter-count" data-count="journalism"></span>
-        </button>
+        <fieldset class="filter-panel" id="filter-panel">
+          <legend class="filter-panel-title">Show</legend>
+          <label class="filter-option"><input type="checkbox" data-filter="all" checked> <span class="filter-label">All</span> <span class="filter-count" data-count="all"></span></label>
+          <label class="filter-option filter-option-gis"><input type="checkbox" data-filter="gis" checked> <span class="filter-label">GIS</span> <span class="filter-count" data-count="gis"></span></label>
+          <label class="filter-option filter-option-journalism"><input type="checkbox" data-filter="journalism" checked> <span class="filter-label">Journalism</span> <span class="filter-count" data-count="journalism"></span></label>
+        </fieldset>
       </div>
+    </div>
 
+    <main id="projects" tabindex="-1" aria-labelledby="projects-title">
       <ul class="grid" id="grid"></ul>
       <p class="grid-status" id="grid-status" role="status" aria-live="polite"></p>
       <noscript><p>This site needs JavaScript to show the projects.</p></noscript>

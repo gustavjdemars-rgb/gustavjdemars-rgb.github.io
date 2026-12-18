@@ -31,7 +31,7 @@
   --green: #2F4A3A;
   --yellow: #D8B95A;
   --charcoal: #33302C;
-  --story-bg: #E1DED9;
+  --story-bg: #DCDDDB;
   /* Bubbles (nav, filters, tags) and the name. White text on these is 6.6:1 and 5.3:1. */
   --bubble-green: #3D654D;
   --bubble-green-dark: #335642;
@@ -194,8 +194,14 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- Home page: intro in the left third, work in the right two thirds ---------- */
 
-/* Below the desktop layout the Work / About links sit above the intro, so leave room for them */
-.page-split .intro { display: block; padding-top: 56px; }
+/* Below the desktop layout the intro stacks above the work
+.page-split .intro { display: block; padding-top: 24px; }
+/* On the home page the only link is "Learn more about me", inside the bio box at the bottom left */
+.page-split .site-nav {
+  position: static;
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+}
 
 /* Groups the headshot, name, bio and nav inside a thick brown outline (no fill) */
 .intro-card {
@@ -203,14 +209,21 @@ a:hover { text-decoration-thickness: 2px; }
   grid-template-columns: auto 1fr;
   gap: 8px clamp(16px, 3vw, 32px);
   align-items: end;
-  padding: clamp(18px, 2.5vw, 32px);
+  padding: calc(clamp(18px, 2.5vw, 32px) + 10px);
+  background: var(--story-bg); /* same light grey as the work panel */
+}
+
+/* Three-line edge, tapering like the rule above the work: a thick 14px line outside,
+   then 4px, then 2px nearest the content. The inner lines are inset shadows so they follow the rounded corners. */
+.intro-card,
+.grid {
   border: 14px solid var(--ink);
   border-radius: 18px;
-  background: var(--story-bg); /* same light brownish grey as the work panel */
-  /* Thin black line just outside the brown outline, like the thumbnails' double line */
-  outline: 1.5px solid #111;
-  outline-offset: 4px;
-  margin: 6px; /* room for the outline so it isn't clipped */
+  box-shadow:
+    inset 0 0 0 3px var(--story-bg),
+    inset 0 0 0 7px var(--ink),
+    inset 0 0 0 10px var(--story-bg),
+    inset 0 0 0 12px var(--ink);
 }
 
 @media (max-width: 560px) {
@@ -259,7 +272,9 @@ a:hover { text-decoration-thickness: 2px; }
     align-items: flex-start;
     gap: 20px;
     /* --intro-shift is set by js/site.js so the group lines up with the gap between the first two rows of work */
-    padding: calc(clamp(32px, 4vw, 56px) + var(--intro-shift, 0px)) 0 32px;
+    /* Breathing room above the box when it is pinned; the negative margin cancels it in place */
+    margin-top: -20px;
+    padding: calc(20px + var(--intro-shift, 0px)) 0 32px;
   }
 
   .page-split .intro-card {
@@ -288,7 +303,6 @@ a:hover { text-decoration-thickness: 2px; }
     border-top: 1px solid var(--ink);
   }
 
-  .page-split main { padding-top: clamp(32px, 4vw, 56px); }
 
   .page-split .grid {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
@@ -296,55 +310,222 @@ a:hover { text-decoration-thickness: 2px; }
   }
 }
 
-/* ---------- Filter legend ---------- */
+/* ---------- Projects bar: two thick brown lines, the title and a filter menu ---------- */
 
 .legend {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 4px 6px;
+  justify-content: space-between;
+  gap: 12px;
   margin: 0 0 clamp(24px, 4vw, 40px);
-  padding: 14px 0;
-  /* Same thickness as the bio box outline */
-  border-top: 14px solid var(--ink);
-  border-bottom: 14px solid var(--ink);
+  position: relative;
+  /* Room for the ornamental rule drawn underneath */
+  /* The words sit right on top of the scale bar (13px + 16px tall) */
+  padding: 0 0 28px;
+  align-items: flex-end;
 }
 
-.legend-title {
-  margin: 0 10px 0 0;
+/* Ornamental rule: a map scale bar (alternating brown and paper blocks in a brown outline)
+   with a thin brown line running just beneath it */
+.legend::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  height: 16px;
+  border: 3px solid var(--ink);
+  /* A frieze: long cream lozenges (each with a brown dot in the middle) alternating with small cream diamonds.
+     js/site.js nudges "Projects" so its j lands on a lozenge, so keep the 40px tile and 16px lozenge centre in sync there. */
+  background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Crect width='40' height='10' fill='%235B4232'/%3E%3Cpath d='M4 5L10 1.5H22L28 5L22 8.5H10Z' fill='%23FAF8F2'/%3E%3Cpath d='M34 2L37 5L34 8L31 5Z' fill='%23FAF8F2'/%3E%3Ccircle cx='16' cy='5' r='1.4' fill='%235B4232'/%3E%3C/svg%3E") 0 0 / 40px 10px repeat-x;
+}
+.legend::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* Two lines under the frieze, tapering: 4px, then 2px */
+  height: 9px;
+  background: linear-gradient(to bottom, var(--ink) 0 4px, transparent 4px 7px, var(--ink) 7px 9px);
+}
+
+/* "Bio" only makes sense beside the bio box, so it shows on wide screens only */
+.legend-bio { display: none; }
+
+/* "Projects", "Filter" and the icon match the name in the bio box (js/site.js copies its size into --name-size) */
+.legend-title,
+.filter-toggle {
+  font-size: var(--name-size, var(--step-4));
+  font-weight: 780;
+  font-stretch: 64%;
+  line-height: 0.92;
+  letter-spacing: 0.06em;
+  color: var(--bubble-green);
+}
+.legend-title { margin: 0; }
+/* Leave a little space between the words and the frieze */
+.legend-title { position: relative; top: -0.04em; }
+.filter-word { position: relative; top: 0.14em; }
+.filter-toggle { margin-bottom: 0.18em; }
+
+.filter-menu { position: relative; }
+
+.filter-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Reversed icon: white funnel on a rounded green square */
+.filter-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 0.95em;
+  height: 0.95em;
+  border-radius: 0.2em;
+  background: var(--bubble-green);
+  transition: background 0.15s;
+}
+.filter-icon svg {
+  width: 0.62em;
+  height: 0.62em;
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+.filter-toggle:hover .filter-icon,
+.filter-menu.open .filter-icon { background: var(--bubble-green-dark); }
+.filter-toggle:focus-visible { outline: 2px solid var(--bubble-green); outline-offset: 4px; border-radius: 0.2em; }
+
+/* A small brown dot on the icon while some projects are hidden */
+.filter-menu.is-filtered .filter-icon::after {
+  content: "";
+  position: absolute;
+  top: -0.1em;
+  right: -0.1em;
+  width: 0.28em;
+  height: 0.28em;
+  border: 2px solid var(--paper, #F4F1EA);
+  border-radius: 50%;
+  background: var(--bubble-brown);
+}
+
+/* The pop-up. The transparent top padding bridges the gap so the mouse can move onto it. */
+.filter-panel {
+  position: absolute;
+  font-size: 1rem;
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: normal;
+  top: 100%;
+  right: 0;
+  z-index: 20;
+  min-width: 210px;
+  margin: 0;
+  padding: 14px 0 0;
+  border: 0;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.15s, transform 0.15s, visibility 0s 0.15s;
+}
+.filter-panel::before {
+  content: "";
+  position: absolute;
+  inset: 14px 0 0;
+  z-index: -1;
+  border: 2.75px solid var(--bubble-green);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+}
+.filter-menu:hover .filter-panel,
+.filter-menu:focus-within .filter-panel,
+.filter-menu.open .filter-panel {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.filter-menu.closed .filter-panel { visibility: hidden; opacity: 0; }
+
+.filter-panel-title {
+  float: left;
+  width: 100%;
+  margin: 0;
+  padding: 12px 16px 4px;
   font-size: var(--step--1);
   font-style: italic;
   color: var(--ink-soft);
 }
 
-/* Filters are bubbles in their category color: outlined when off, filled when on */
-.filter {
+.filter-option {
   --cat: var(--charcoal);
-  display: inline-flex;
+  clear: both;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 6px 16px;
-  border: 1.5px solid var(--cat);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--cat);
-  font: inherit;
+  gap: 10px;
+  padding: 8px 16px;
   font-size: var(--step--1);
   font-weight: 600;
+  color: var(--cat);
   cursor: pointer;
 }
-.filter[data-filter="gis"] { --cat: var(--bubble-green); }
-.filter[data-filter="journalism"] { --cat: var(--bubble-brown); }
-.filter:hover { background: color-mix(in srgb, var(--cat) 10%, transparent); }
-.filter[aria-pressed="true"] {
-  background: var(--cat);
-  color: #fff;
+.filter-option:last-child { padding-bottom: 14px; }
+.filter-option-gis { --cat: var(--bubble-green); }
+.filter-option-journalism { --cat: var(--bubble-brown); }
+.filter-option:hover { background: color-mix(in srgb, var(--cat) 8%, transparent); }
+.filter-option input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--cat);
+  cursor: pointer;
 }
 .filter-count {
+  margin-left: auto;
   font-variant-numeric: tabular-nums;
   font-weight: 400;
   opacity: 0.85;
+}
+
+@media (min-width: 860px) {
+  /* The bar spans both columns: from the bio box's left edge to the right edge of the work */
+  .page-split .legend {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: end;
+    /* Use the page's column gap so the title lines up with the work */
+    column-gap: normal;
+    margin: clamp(32px, 4vw, 56px) 0 calc(clamp(24px, 3vw, 36px) - clamp(40px, 4vw, 72px) + 14px) 0;
+  }
+  .page-split .intro,
+  .page-split main { grid-row: 2; }
+  .page-split .legend-bio {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .page-split .legend-title:not(.legend-bio) {
+    grid-column: 2;
+    grid-row: 1;
+    /* Line up with the left edge of the first thumbnail */
+    padding-left: calc(clamp(22px, 3vw, 40px) + 10px + 14px);
+  }
+  .page-split .filter-menu {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
 }
 
 /* ---------- Project grid: each project is a map sheet ---------- */
@@ -354,12 +535,10 @@ a:hover { text-decoration-thickness: 2px; }
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr));
   gap: clamp(40px, 5vw, 64px) clamp(28px, 4vw, 56px);
   margin: 0;
-  padding: clamp(22px, 3vw, 40px);
+  padding: calc(clamp(22px, 3vw, 40px) + 10px);
   list-style: none;
-  /* Light brownish grey behind all the stories */
+  /* Light grey behind all the stories; the edge is shared with .intro-card above */
   background: var(--story-bg);
-  border: 2.5px solid var(--ink);
-  border-radius: 18px;
 }
 
 .sheet[hidden] { display: none; }
@@ -543,7 +722,18 @@ a:hover { text-decoration-thickness: 2px; }
   border-radius: 3px;
   object-fit: contain;
 }
-.sheet-year { font-variant-numeric: tabular-nums; color: var(--bubble-green); font-weight: 600; }
+.sheet-year {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--bubble-green);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
 
 .grid-status { margin: 24px 0 0; color: var(--ink-soft); }
 
