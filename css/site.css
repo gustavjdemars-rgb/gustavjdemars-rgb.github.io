@@ -320,10 +320,20 @@ a:hover { text-decoration-thickness: 2px; }
   gap: 12px;
   margin: 0 0 clamp(24px, 4vw, 40px);
   position: relative;
-  /* Room for the ornamental rule drawn underneath */
-  /* The words sit right on top of the scale bar (13px + 16px tall) */
-  padding: 0 0 28px;
+  /* Room for the ornamental rule: the frieze with two tapering lines below it, mirrored above it.
+     From the bottom: 2px line, gap, 4px line, gap, 16px frieze, gap, 4px line, gap, 2px line = 40px */
+  padding: 0 0 40px;
   align-items: flex-end;
+  /* The two lines above the frieze. js/site.js sets the --j-* cut positions so the j in "Projects" breaks through them. */
+  background:
+    linear-gradient(to right,
+      var(--ink) 0 var(--j-mid-start, 0px),
+      transparent var(--j-mid-start, 0px) var(--j-mid-end, 0px),
+      var(--ink) var(--j-mid-end, 0px)) left bottom 31px / 100% 4px no-repeat,
+    linear-gradient(to right,
+      var(--ink) 0 var(--j-thin-start, 0px),
+      transparent var(--j-thin-start, 0px) var(--j-thin-end, 0px),
+      var(--ink) var(--j-thin-end, 0px)) left bottom 38px / 100% 2px no-repeat;
 }
 
 /* Ornamental rule: a map scale bar (alternating brown and paper blocks in a brown outline)
@@ -366,11 +376,11 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .legend-title { margin: 0; }
 /* Leave a little space between the words and the frieze */
-.legend-title { position: relative; top: -0.12em; }
+.legend-title { position: relative; top: 0.09em; }
 .filter-word { position: relative; top: 0.06em; }
-.filter-toggle { margin-bottom: 0.18em; }
+.filter-toggle { margin-bottom: -0.03em; }
 
-.filter-menu { position: relative; margin-right: 54px; }
+.filter-menu { position: relative; }
 
 .filter-toggle {
   display: flex;
@@ -524,6 +534,7 @@ a:hover { text-decoration-thickness: 2px; }
     padding-left: 40px;
   }
   .page-split .filter-menu {
+    margin-right: 54px;
     grid-column: 2;
     grid-row: 1;
     justify-self: end;

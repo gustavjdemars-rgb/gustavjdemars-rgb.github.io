@@ -277,6 +277,24 @@
         const x = jr.left + jr.width / 2 - bar.getBoundingClientRect().left - BORDER;
         const nudge = (((LOZENGE - 6 - x) % TILE) + TILE) % TILE;
         title.style.translate = nudge ? `${nudge.toFixed(1)}px 0` : '';
+
+        // Cut the two lines above the frieze where the j's tail passes through, with a little space either side
+        const moved = j.getBoundingClientRect();
+        const left = bar.getBoundingClientRect().left;
+        const style = getComputedStyle(title);
+        const em = parseFloat(style.fontSize);
+        const spacing = parseFloat(style.letterSpacing) || 0;
+        // Where the j's ink actually is at each line, relative to its letter box (letter spacing excluded),
+        // measured from the rendered font in em: at the thin top line only the stem crosses; at the 4px line
+        // the stem plus the start of the tail's curl. Each line gets its own cut so every line end sits GAP px from the j.
+        const box = { l: moved.left - left, r: moved.right - spacing - left };
+        const GAP = 5;
+        const cut = (name, l, r) => {
+          bar.style.setProperty(`--${name}-start`, (box.l + l * em - GAP).toFixed(1) + 'px');
+          bar.style.setProperty(`--${name}-end`, (box.r + r * em + GAP).toFixed(1) + 'px');
+        };
+        cut('j-thin', 0.043, -0.040);
+        cut('j-mid', -0.027, -0.059);
       };
       new ResizeObserver(seat).observe(bar);
       if (document.fonts) document.fonts.ready.then(seat);
