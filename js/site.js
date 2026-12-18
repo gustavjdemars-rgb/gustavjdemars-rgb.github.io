@@ -275,7 +275,7 @@
         title.style.translate = '';
         const jr = j.getBoundingClientRect();
         const x = jr.left + jr.width / 2 - bar.getBoundingClientRect().left - BORDER;
-        const nudge = (((LOZENGE + 2 - x) % TILE) + TILE) % TILE;
+        const nudge = (((LOZENGE - 6 - x) % TILE) + TILE) % TILE;
         title.style.translate = nudge ? `${nudge.toFixed(1)}px 0` : '';
       };
       new ResizeObserver(seat).observe(bar);

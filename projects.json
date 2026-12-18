@@ -67,30 +67,27 @@
       ]
     },
     {
-      "id": "mndaily-chatgpt-cheating",
-      "title": "A look into what UMN knows about cheating with ChatGPT",
-      "summary": "After an academic year that saw the viral emergence of AI technologies, the University is working to keep professors informed and hold students accountable.",
+      "id": "strib-ubah-ali-wcco",
+      "title": "First Somali American on-air TV reporter in Twin Cities getting good reviews",
+      "summary": "WCCO reporter Ubah Ali is the first Somali American on-air reporter in the Twin Cities TV market, and viewers are taking notice.",
       "categories": [
         "journalism"
       ],
-      "date": "2023-07-14",
+      "date": "2023-11-11",
       "order": 5,
       "thumbnail": {
         "type": "image",
-        "src": "poster.jpg"
+        "src": "https://sahanjournal.com/wp-content/uploads/2023/04/SJ104020.jpg"
       },
       "view": {
         "type": "embed",
-        "url": "https://mndaily.com/editors-picks/a-look-into-what-the-university-knows-about-cheating-with-chatgpt/07/14/2023/eicmndaily-com/",
+        "url": "https://www.startribune.com/first-somali-american-on-air-tv-reporter-in-twin-cities-getting-good-reviews/600319045",
         "frameable": false
       },
       "facts": {
         "role": "Reporter",
-        "published": "Minnesota Daily"
+        "published": "Star Tribune"
       },
-      "body": [
-        "After an academic year that saw the viral emergence of AI technologies, the University of Minnesota is working to keep professors informed and hold students accountable. This story looks at what the University knows about students using ChatGPT to cheat."
-      ],
       "links": [],
       "actions": [
         {
@@ -187,6 +184,38 @@
       "actions": [
         {
           "label": "Read story & view photos"
+        }
+      ]
+    },
+    {
+      "id": "mndaily-chatgpt-cheating",
+      "title": "A look into what UMN knows about cheating with ChatGPT",
+      "summary": "After an academic year that saw the viral emergence of AI technologies, the University is working to keep professors informed and hold students accountable.",
+      "categories": [
+        "journalism"
+      ],
+      "date": "2023-07-14",
+      "order": 7,
+      "thumbnail": {
+        "type": "image",
+        "src": "poster.jpg"
+      },
+      "view": {
+        "type": "embed",
+        "url": "https://mndaily.com/editors-picks/a-look-into-what-the-university-knows-about-cheating-with-chatgpt/07/14/2023/eicmndaily-com/",
+        "frameable": false
+      },
+      "facts": {
+        "role": "Reporter",
+        "published": "Minnesota Daily"
+      },
+      "body": [
+        "After an academic year that saw the viral emergence of AI technologies, the University of Minnesota is working to keep professors informed and hold students accountable. This story looks at what the University knows about students using ChatGPT to cheat."
+      ],
+      "links": [],
+      "actions": [
+        {
+          "label": "Read story"
         }
       ]
     }

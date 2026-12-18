@@ -133,8 +133,8 @@ a:hover { text-decoration-thickness: 2px; }
   aspect-ratio: 1;
   object-fit: cover;
   border: 1px solid var(--ink);
-  outline: 1px solid var(--ink);
-  outline-offset: 4px;
+  /* White gap, then a thin outer line */
+  box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--ink);
   margin: 5px;
   background: var(--beige);
 }
@@ -149,7 +149,7 @@ a:hover { text-decoration-thickness: 2px; }
   font-weight: 780;
   font-stretch: 64%;
   line-height: 0.92;
-  letter-spacing: 0.005em;
+  letter-spacing: 0.035em;
   color: var(--bubble-green);
 }
 .site-name a { color: inherit; text-decoration: none; }
@@ -194,7 +194,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- Home page: intro in the left third, work in the right two thirds ---------- */
 
-/* Below the desktop layout the intro stacks above the work
+/* Below the desktop layout the intro stacks above the work */
 .page-split .intro { display: block; padding-top: 24px; }
 /* On the home page the only link is "Learn more about me", inside the bio box at the bottom left */
 .page-split .site-nav {
@@ -241,8 +241,9 @@ a:hover { text-decoration-thickness: 2px; }
   background: #fff;
   font-size: var(--step--1);
   line-height: 1.9;
+  color: #111;
 }
-.published-label { font-weight: 700; color: var(--bubble-green); }
+.published-label { font-weight: 700; }
 .pub { white-space: nowrap; }
 .pub img {
   display: inline-block;
@@ -365,11 +366,11 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .legend-title { margin: 0; }
 /* Leave a little space between the words and the frieze */
-.legend-title { position: relative; top: -0.04em; }
-.filter-word { position: relative; top: 0.14em; }
+.legend-title { position: relative; top: -0.12em; }
+.filter-word { position: relative; top: 0.06em; }
 .filter-toggle { margin-bottom: 0.18em; }
 
-.filter-menu { position: relative; }
+.filter-menu { position: relative; margin-right: 54px; }
 
 .filter-toggle {
   display: flex;
@@ -512,14 +513,15 @@ a:hover { text-decoration-thickness: 2px; }
   .page-split main { grid-row: 2; }
   .page-split .legend-bio {
     display: block;
+    padding-left: 38px;
     grid-column: 1;
     grid-row: 1;
   }
   .page-split .legend-title:not(.legend-bio) {
     grid-column: 2;
     grid-row: 1;
-    /* Line up with the left edge of the first thumbnail */
-    padding-left: calc(clamp(22px, 3vw, 40px) + 10px + 14px);
+    /* Starts at the left edge of the work panel (js/site.js then nudges it so the j sits over the frieze) */
+    padding-left: 40px;
   }
   .page-split .filter-menu {
     grid-column: 2;
@@ -728,7 +730,7 @@ a:hover { text-decoration-thickness: 2px; }
   padding: 2px 10px;
   border-radius: 999px;
   background: #fff;
-  color: var(--bubble-green);
+  color: var(--green);
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.5;
